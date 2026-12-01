@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/brand/corral-icon.png" alt="Corral" width="112" height="112"></p>
 <h1 align="center">Corral Relay</h1>
 
-Reach your coding agents from iPhone or Mac when you leave the host's local network. Run this relay on your own server; your [Corral host](https://github.com/corral-dev/corral) connects outward, so you do not need to expose the host's ports or give it a public IP.
+Reach your coding agents from iPhone or Mac when you leave the host's local network. Run this relay on your own server; your [Corral host](https://github.com/corral-dev/corral-tui) connects outward, so you do not need to expose the host's ports or give it a public IP.
 
 Session traffic is end-to-end encrypted between the host and [Apple client](https://github.com/corral-dev/corral-apple). The relay sees routing identities, connection timing and byte counts.
 

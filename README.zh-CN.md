@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/brand/corral-icon.png" alt="Corral" width="112" height="112"></p>
 <h1 align="center">Corral 中继</h1>
 
-离开开发机的局域网后，仍可从 iPhone 或 Mac 访问编程助手。在自己的服务器上运行中继；[Corral 开发机](https://github.com/corral-dev/corral)主动向外连接，无需开放开发机端口或为它配置公网 IP。
+离开开发机的局域网后，仍可从 iPhone 或 Mac 访问编程助手。在自己的服务器上运行中继；[Corral 开发机](https://github.com/corral-dev/corral-tui)主动向外连接，无需开放开发机端口或为它配置公网 IP。
 
 会话通信在开发机与 [Apple 客户端](https://github.com/corral-dev/corral-apple)之间采用端到端加密。中继可看到路由标识、连接时间和字节数。
 
@@ -91,8 +91,8 @@ corral remote pair
 单租户：一份 JSON 文件，每台开发机一行（路由标识、显示名、Ed25519 公钥、
 节点、时间戳）。多租户：Postgres 里再加账号、设备码和用量计数。**会话内容
 一律不存。** 登记会一直保留，直到操作者手动删除；没有自动过期。开发机丢了
-旧注册密钥，只能由操作者删除中继上的旧登记——新密钥永远不能悄悄抢走一台离
-线开发机的坑位。
+旧注册密钥，只能由操作者删除中继上的旧登记——新密钥永远无法静默接管离线
+开发机的原有登记。
 
 ## 多租户（可选）
 
@@ -131,7 +131,7 @@ corral-relay --multi-tenant
 
 若需要 iPhone 通知，配置与客户端应用标识匹配的 APNs 凭据。未配置 APNs 时，应用打开期间仍会更新会话。
 
-如果你确实有苹果开发者账号和自己的打包，这样设置（以下均为占位值）：
+使用自己的 Apple Developer 账号自行构建时，按如下方式配置（以下均为占位值）：
 
 ```bash
 CORRAL_PUSH_KEY=/path/to/AuthKey.p8
@@ -148,7 +148,7 @@ CORRAL_PUSH_BUNDLE_ID=com.example.corral
 ## 部署
 
 前面放一层反向代理终止 TLS（Caddy、nginx 或同类），再让配套命令行连
-`wss://your-own-domain`。**唯一必须配对的地方是关掉代理的读写超时**：开发机那
+`wss://your-own-domain`。**唯一必须配置正确的地方是关掉代理的读写超时**：开发机那
 条出站连接会几小时一动不动，超时设短了会被悄悄掐断，表现为「客户端看着在线，
 实际早断了」。现成的 Caddy 配置和 systemd 单元在 [`deploy/`](deploy/)；
 管理用的 `/metrics` 监听默认只绑本机。
@@ -170,7 +170,7 @@ python3 scripts/device_probe.py --relay wss://relay.example.com \
 
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。外部贡献需要在 Pull Request 里同意
-[贡献者许可协议](CLA.md)。`Corral` 名称与 artwork 另有
+[贡献者许可协议](CLA.md)。`Corral` 名称与图标素材另有
 [品牌政策](BRAND_POLICY.md)。
 
 ## 许可
