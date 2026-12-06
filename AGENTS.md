@@ -30,6 +30,6 @@ This repository is self-hosting-first. Anything about operating a shared public 
 
 ## Cross-component rules (shared with the CLI and Apple repositories)
 
-- Session behavior changes belong to the owning layer: reusable history interpretation and session semantics live in the SessKit library consumed by the CLI; product behavior (launch/resume/handoff, ownership, transport, presentation) lives in Corral. Do not reinterpret raw history to bypass an upstream defect.
+- Session behavior changes belong to the owning layer: reusable history interpretation and session semantics live in the SeshKit library consumed by the CLI; product behavior (launch/resume/handoff, ownership, transport, presentation) lives in Corral. Do not reinterpret raw history to bypass an upstream defect.
 - Supported runtimes are an explicit allowlist (Claude Code, Codex, OpenCode, Cursor, Pi). Older compatibility shims stay dormant: kept in source, unmaintained, hidden from every user-visible entry.
 - Defect reports are checked against all ends of the same user scenario in the same task; each end's verdict (fixed / not reproduced / no such feature) is recorded at delivery.
